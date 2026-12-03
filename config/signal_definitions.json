@@ -1,0 +1,770 @@
+{
+    "schema_version": 1,
+    "description": "Illustrative signal catalogue for a learning dashboard; not an OEM specification.",
+    "signals": [
+        {
+            "name": "IGNITION_STATUS",
+            "type": "ENUM",
+            "description": "Vehicle ignition state",
+            "values": {
+                "OFF": 0,
+                "ACCESSORY": 1,
+                "ON": 2,
+                "START": 3
+            },
+            "default": "OFF"
+        },
+        {
+            "name": "POWER_MODE",
+            "type": "ENUM",
+            "description": "Vehicle power mode",
+            "values": {
+                "SLEEP": 0,
+                "ACCESSORY": 1,
+                "RUN": 2,
+                "CRANK": 3
+            },
+            "default": "SLEEP"
+        },
+        {
+            "name": "GEAR_POSITION",
+            "type": "ENUM",
+            "description": "Selected transmission gear",
+            "values": {
+                "PARK": 0,
+                "REVERSE": 1,
+                "NEUTRAL": 2,
+                "DRIVE": 3
+            },
+            "default": "PARK"
+        },
+        {
+            "name": "VEHICLE_DRIVE_MODE",
+            "type": "ENUM",
+            "description": "Selected driving mode",
+            "values": {
+                "ECO": 0,
+                "COMFORT": 1,
+                "SPORT": 2,
+                "SNOW": 3
+            },
+            "default": "COMFORT"
+        },
+        {
+            "name": "LEFT_FRONT_DOOR_OPEN",
+            "type": "BOOLEAN",
+            "description": "Left front door open",
+            "default": false
+        },
+        {
+            "name": "RIGHT_FRONT_DOOR_OPEN",
+            "type": "BOOLEAN",
+            "description": "Right front door open",
+            "default": false
+        },
+        {
+            "name": "LEFT_REAR_DOOR_OPEN",
+            "type": "BOOLEAN",
+            "description": "Left rear door open",
+            "default": false
+        },
+        {
+            "name": "RIGHT_REAR_DOOR_OPEN",
+            "type": "BOOLEAN",
+            "description": "Right rear door open",
+            "default": false
+        },
+        {
+            "name": "TRUNK_OPEN",
+            "type": "BOOLEAN",
+            "description": "Trunk open",
+            "default": false
+        },
+        {
+            "name": "HOOD_OPEN",
+            "type": "BOOLEAN",
+            "description": "Hood open",
+            "default": false
+        },
+        {
+            "name": "SEATBELT_DRIVER_FASTENED",
+            "type": "BOOLEAN",
+            "description": "Driver seatbelt fastened",
+            "default": true
+        },
+        {
+            "name": "PARKING_BRAKE_APPLIED",
+            "type": "BOOLEAN",
+            "description": "Parking brake applied",
+            "default": true
+        },
+        {
+            "name": "LEFT_TURN_INDICATOR_ON",
+            "type": "BOOLEAN",
+            "description": "Left turn indicator active",
+            "default": false
+        },
+        {
+            "name": "RIGHT_TURN_INDICATOR_ON",
+            "type": "BOOLEAN",
+            "description": "Right turn indicator active",
+            "default": false
+        },
+        {
+            "name": "LOW_BEAM_ON",
+            "type": "BOOLEAN",
+            "description": "Low beam active",
+            "default": false
+        },
+        {
+            "name": "HIGH_BEAM_ON",
+            "type": "BOOLEAN",
+            "description": "High beam active",
+            "default": false
+        },
+        {
+            "name": "VEHICLE_SPEED",
+            "type": "FLOAT",
+            "description": "Vehicle speed",
+            "unit": "km/h",
+            "min": 0,
+            "max": 260,
+            "default": 0
+        },
+        {
+            "name": "ENGINE_RPM",
+            "type": "INTEGER",
+            "description": "Engine speed",
+            "unit": "rpm",
+            "min": 0,
+            "max": 8000,
+            "default": 0
+        },
+        {
+            "name": "ENGINE_TEMPERATURE",
+            "type": "FLOAT",
+            "description": "Engine coolant temperature",
+            "unit": "degC",
+            "min": -40,
+            "max": 150,
+            "default": 90
+        },
+        {
+            "name": "FUEL_LEVEL",
+            "type": "FLOAT",
+            "description": "Fuel tank level",
+            "unit": "%",
+            "min": 0,
+            "max": 100,
+            "default": 75
+        },
+        {
+            "name": "BATTERY_VOLTAGE",
+            "type": "FLOAT",
+            "description": "Low-voltage battery voltage",
+            "unit": "V",
+            "min": 0,
+            "max": 20,
+            "default": 12.5
+        },
+        {
+            "name": "ODOMETER",
+            "type": "FLOAT",
+            "description": "Total vehicle distance",
+            "unit": "km",
+            "min": 0,
+            "max": 2000000,
+            "default": 12500
+        },
+        {
+            "name": "ADAS_MASTER_STATUS",
+            "type": "ENUM",
+            "description": "Overall ADAS system status",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "LIMITED": 3,
+                "ERROR": 4
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "FCW_STATUS",
+            "type": "ENUM",
+            "description": "Forward Collision Warning function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "FCW_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Forward Collision Warning enabled",
+            "default": true
+        },
+        {
+            "name": "FCW_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Forward Collision Warning operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "FCW_WARNING_LEVEL",
+            "type": "ENUM",
+            "description": "Warning level",
+            "values": {
+                "NONE": 0,
+                "LOW": 1,
+                "MEDIUM": 2,
+                "HIGH": 3
+            }
+        },
+        {
+            "name": "FCW_TIME_TO_COLLISION",
+            "type": "FLOAT",
+            "description": "Estimated time to collision",
+            "unit": "s",
+            "min": 0,
+            "max": 30
+        },
+        {
+            "name": "FCW_OBJECT_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to object ahead",
+            "unit": "m",
+            "min": 0,
+            "max": 300
+        },
+        {
+            "name": "FCW_OBJECT_RELATIVE_SPEED",
+            "type": "FLOAT",
+            "description": "Relative speed to object ahead",
+            "unit": "km/h",
+            "min": -250,
+            "max": 250
+        },
+        {
+            "name": "AEB_STATUS",
+            "type": "ENUM",
+            "description": "Automatic Emergency Braking function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "AEB_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Automatic Emergency Braking enabled",
+            "default": true
+        },
+        {
+            "name": "AEB_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Automatic Emergency Braking operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "AEB_BRAKE_REQUEST",
+            "type": "FLOAT",
+            "description": "Requested automatic braking",
+            "unit": "%",
+            "min": 0,
+            "max": 100
+        },
+        {
+            "name": "AEB_TARGET_OBJECT_TYPE",
+            "type": "ENUM",
+            "description": "Target object type",
+            "values": {
+                "NONE": 0,
+                "VEHICLE": 1,
+                "PEDESTRIAN": 2,
+                "CYCLIST": 3,
+                "OTHER": 4
+            }
+        },
+        {
+            "name": "AEB_TIME_TO_COLLISION",
+            "type": "FLOAT",
+            "description": "Estimated time to collision",
+            "unit": "s",
+            "min": 0,
+            "max": 30
+        },
+        {
+            "name": "PD_STATUS",
+            "type": "ENUM",
+            "description": "Pedestrian Detection function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "PD_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Pedestrian Detection enabled",
+            "default": true
+        },
+        {
+            "name": "PD_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Pedestrian Detection operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "PD_DETECTION_STATUS",
+            "type": "ENUM",
+            "description": "Pedestrian detection result",
+            "values": {
+                "NO_DETECTION": 0,
+                "DETECTED": 1,
+                "PATH_CONFLICT": 2
+            }
+        },
+        {
+            "name": "PD_OBJECT_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to pedestrian",
+            "unit": "m",
+            "min": 0,
+            "max": 150
+        },
+        {
+            "name": "PD_OBJECT_LATERAL_POSITION",
+            "type": "FLOAT",
+            "description": "Pedestrian lateral position",
+            "unit": "m",
+            "min": -20,
+            "max": 20
+        },
+        {
+            "name": "BSM_STATUS",
+            "type": "ENUM",
+            "description": "Blind Spot Monitoring function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "BSM_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Blind Spot Monitoring enabled",
+            "default": true
+        },
+        {
+            "name": "BSM_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Blind Spot Monitoring operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "BSM_LEFT_OBJECT_DETECTED",
+            "type": "BOOLEAN",
+            "description": "Object in left blind spot",
+            "default": false
+        },
+        {
+            "name": "BSM_RIGHT_OBJECT_DETECTED",
+            "type": "BOOLEAN",
+            "description": "Object in right blind spot",
+            "default": false
+        },
+        {
+            "name": "BSM_LEFT_WARNING",
+            "type": "BOOLEAN",
+            "description": "Left blind spot warning",
+            "default": false
+        },
+        {
+            "name": "BSM_RIGHT_WARNING",
+            "type": "BOOLEAN",
+            "description": "Right blind spot warning",
+            "default": false
+        },
+        {
+            "name": "LDW_STATUS",
+            "type": "ENUM",
+            "description": "Lane Departure Warning function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "LDW_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Lane Departure Warning enabled",
+            "default": true
+        },
+        {
+            "name": "LDW_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Lane Departure Warning operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "LDW_LANE_STATUS",
+            "type": "ENUM",
+            "description": "Lane marking detection",
+            "values": {
+                "NOT_DETECTED": 0,
+                "LEFT_DETECTED": 1,
+                "RIGHT_DETECTED": 2,
+                "BOTH_DETECTED": 3
+            }
+        },
+        {
+            "name": "LDW_LEFT_DEPARTURE_WARNING",
+            "type": "BOOLEAN",
+            "description": "Left departure warning",
+            "default": false
+        },
+        {
+            "name": "LDW_RIGHT_DEPARTURE_WARNING",
+            "type": "BOOLEAN",
+            "description": "Right departure warning",
+            "default": false
+        },
+        {
+            "name": "LDW_LATERAL_OFFSET",
+            "type": "FLOAT",
+            "description": "Offset from lane center",
+            "unit": "m",
+            "min": -5,
+            "max": 5
+        },
+        {
+            "name": "LKA_STATUS",
+            "type": "ENUM",
+            "description": "Lane Keeping Assist function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "LKA_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Lane Keeping Assist enabled",
+            "default": true
+        },
+        {
+            "name": "LKA_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Lane Keeping Assist operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "LKA_STEERING_TORQUE_REQUEST",
+            "type": "FLOAT",
+            "description": "Requested steering assist torque",
+            "unit": "Nm",
+            "min": -10,
+            "max": 10
+        },
+        {
+            "name": "LKA_LEFT_BOUNDARY_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to left lane boundary",
+            "unit": "m",
+            "min": 0,
+            "max": 10
+        },
+        {
+            "name": "LKA_RIGHT_BOUNDARY_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to right lane boundary",
+            "unit": "m",
+            "min": 0,
+            "max": 10
+        },
+        {
+            "name": "LKA_DRIVER_OVERRIDE",
+            "type": "BOOLEAN",
+            "description": "Driver overriding steering assistance",
+            "default": false
+        },
+        {
+            "name": "ACC_STATUS",
+            "type": "ENUM",
+            "description": "Adaptive Cruise Control function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "ACC_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Adaptive Cruise Control enabled",
+            "default": true
+        },
+        {
+            "name": "ACC_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Adaptive Cruise Control operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "ACC_SET_SPEED",
+            "type": "FLOAT",
+            "description": "Driver-selected cruise speed",
+            "unit": "km/h",
+            "min": 0,
+            "max": 250
+        },
+        {
+            "name": "ACC_TARGET_DISTANCE",
+            "type": "FLOAT",
+            "description": "Configured following distance",
+            "unit": "m",
+            "min": 5,
+            "max": 150
+        },
+        {
+            "name": "ACC_LEAD_VEHICLE_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to lead vehicle",
+            "unit": "m",
+            "min": 0,
+            "max": 300
+        },
+        {
+            "name": "ACC_CONTROL_MODE",
+            "type": "ENUM",
+            "description": "ACC control mode",
+            "values": {
+                "OFF": 0,
+                "SPEED_CONTROL": 1,
+                "GAP_CONTROL": 2,
+                "STOP_AND_GO": 3
+            }
+        },
+        {
+            "name": "ACC_ACCELERATION_REQUEST",
+            "type": "FLOAT",
+            "description": "Requested acceleration",
+            "unit": "m/s2",
+            "min": -5,
+            "max": 3
+        },
+        {
+            "name": "PA_STATUS",
+            "type": "ENUM",
+            "description": "Park Assist function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "PA_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Park Assist enabled",
+            "default": true
+        },
+        {
+            "name": "PA_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Park Assist operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "PA_PARKING_MODE",
+            "type": "ENUM",
+            "description": "Parking maneuver",
+            "values": {
+                "OFF": 0,
+                "PARALLEL": 1,
+                "PERPENDICULAR": 2,
+                "EXIT": 3
+            }
+        },
+        {
+            "name": "PA_AVAILABLE_SPACE_LENGTH",
+            "type": "FLOAT",
+            "description": "Detected parking space length",
+            "unit": "m",
+            "min": 0,
+            "max": 30
+        },
+        {
+            "name": "PA_STEERING_ASSIST_ACTIVE",
+            "type": "BOOLEAN",
+            "description": "Steering assistance active",
+            "default": false
+        },
+        {
+            "name": "PA_OBSTACLE_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to nearest obstacle",
+            "unit": "m",
+            "min": 0,
+            "max": 20
+        },
+        {
+            "name": "RCTA_STATUS",
+            "type": "ENUM",
+            "description": "Rear Cross Traffic Alert function state",
+            "values": {
+                "OFF": 0,
+                "STANDBY": 1,
+                "ACTIVE": 2,
+                "WARNING": 3,
+                "INTERVENTION": 4,
+                "UNAVAILABLE": 5,
+                "ERROR": 6
+            },
+            "default": "STANDBY"
+        },
+        {
+            "name": "RCTA_ENABLED",
+            "type": "BOOLEAN",
+            "description": "Rear Cross Traffic Alert enabled",
+            "default": true
+        },
+        {
+            "name": "RCTA_AVAILABILITY",
+            "type": "ENUM",
+            "description": "Rear Cross Traffic Alert operational availability",
+            "values": {
+                "AVAILABLE": 0,
+                "LIMITED": 1,
+                "UNAVAILABLE": 2,
+                "ERROR": 3
+            },
+            "default": "AVAILABLE"
+        },
+        {
+            "name": "RCTA_LEFT_OBJECT_DETECTED",
+            "type": "BOOLEAN",
+            "description": "Crossing object detected from left",
+            "default": false
+        },
+        {
+            "name": "RCTA_RIGHT_OBJECT_DETECTED",
+            "type": "BOOLEAN",
+            "description": "Crossing object detected from right",
+            "default": false
+        },
+        {
+            "name": "RCTA_WARNING_LEVEL",
+            "type": "ENUM",
+            "description": "Warning level",
+            "values": {
+                "NONE": 0,
+                "LOW": 1,
+                "HIGH": 2
+            }
+        },
+        {
+            "name": "RCTA_OBJECT_DISTANCE",
+            "type": "FLOAT",
+            "description": "Distance to crossing object",
+            "unit": "m",
+            "min": 0,
+            "max": 100
+        }
+    ]
+}

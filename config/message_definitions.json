@@ -1,38 +1,203 @@
 {
-  "simulation": {
-    "message_interval_ms": 1000
-  },
-  "messages": [
-    {
-      "message_id": "vehicle_status",
-      "cyclic": true,
-      "signals": [
-        "power_state",
-        "gear_position",
-        "left_door_open",
-        "right_door_open",
-        "hood_open",
-        "trunk_open",
-        "left_indicator",
-        "right_indicator",
-        "hazard_lights",
-        "vehicle_speed_kph"
-      ]
+    "schema_version": 1,
+    "transmission_types": {
+        "CYCLIC": "Generate periodically at period_ms.",
+        "ON_CHANGE": "Generate when an included signal changes.",
+        "ON_REQUEST": "Generate only when requested."
     },
-    {
-      "message_id": "adas_status",
-      "cyclic": true,
-      "signals": [
-        "fcw",
-        "aeb",
-        "pedestrian_detection",
-        "blind_spot_monitoring",
-        "lane_departure_warning",
-        "lane_keeping_assist",
-        "adaptive_cruise_control",
-        "park_assist",
-        "rear_cross_traffic_alert"
-      ]
-    }
-  ]
+    "messages": [
+        {
+            "name": "VEHICLE_STATUS",
+            "id": 256,
+            "transmission": "CYCLIC",
+            "period_ms": 100,
+            "description": "General vehicle data for the vehicle panel.",
+            "signals": [
+                "IGNITION_STATUS",
+                "POWER_MODE",
+                "GEAR_POSITION",
+                "VEHICLE_DRIVE_MODE",
+                "LEFT_FRONT_DOOR_OPEN",
+                "RIGHT_FRONT_DOOR_OPEN",
+                "LEFT_REAR_DOOR_OPEN",
+                "RIGHT_REAR_DOOR_OPEN",
+                "TRUNK_OPEN",
+                "HOOD_OPEN",
+                "SEATBELT_DRIVER_FASTENED",
+                "PARKING_BRAKE_APPLIED",
+                "LEFT_TURN_INDICATOR_ON",
+                "RIGHT_TURN_INDICATOR_ON",
+                "LOW_BEAM_ON",
+                "HIGH_BEAM_ON",
+                "VEHICLE_SPEED",
+                "ENGINE_RPM",
+                "ENGINE_TEMPERATURE",
+                "FUEL_LEVEL",
+                "BATTERY_VOLTAGE",
+                "ODOMETER"
+            ]
+        },
+        {
+            "name": "ADAS_OVERVIEW_STATUS",
+            "id": 512,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Summary of all ADAS functions for the ADAS overview panel.",
+            "signals": [
+                "ADAS_MASTER_STATUS",
+                "FCW_STATUS",
+                "AEB_STATUS",
+                "PD_STATUS",
+                "BSM_STATUS",
+                "LDW_STATUS",
+                "LKA_STATUS",
+                "ACC_STATUS",
+                "PA_STATUS",
+                "RCTA_STATUS"
+            ]
+        },
+        {
+            "name": "FCW_DETAIL_STATUS",
+            "id": 513,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Forward Collision Warning.",
+            "signals": [
+                "FCW_STATUS",
+                "FCW_ENABLED",
+                "FCW_AVAILABILITY",
+                "FCW_WARNING_LEVEL",
+                "FCW_TIME_TO_COLLISION",
+                "FCW_OBJECT_DISTANCE",
+                "FCW_OBJECT_RELATIVE_SPEED"
+            ]
+        },
+        {
+            "name": "AEB_DETAIL_STATUS",
+            "id": 514,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Automatic Emergency Braking.",
+            "signals": [
+                "AEB_STATUS",
+                "AEB_ENABLED",
+                "AEB_AVAILABILITY",
+                "AEB_BRAKE_REQUEST",
+                "AEB_TARGET_OBJECT_TYPE",
+                "AEB_TIME_TO_COLLISION"
+            ]
+        },
+        {
+            "name": "PD_DETAIL_STATUS",
+            "id": 515,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Pedestrian Detection.",
+            "signals": [
+                "PD_STATUS",
+                "PD_ENABLED",
+                "PD_AVAILABILITY",
+                "PD_DETECTION_STATUS",
+                "PD_OBJECT_DISTANCE",
+                "PD_OBJECT_LATERAL_POSITION"
+            ]
+        },
+        {
+            "name": "BSM_DETAIL_STATUS",
+            "id": 516,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Blind Spot Monitoring.",
+            "signals": [
+                "BSM_STATUS",
+                "BSM_ENABLED",
+                "BSM_AVAILABILITY",
+                "BSM_LEFT_OBJECT_DETECTED",
+                "BSM_RIGHT_OBJECT_DETECTED",
+                "BSM_LEFT_WARNING",
+                "BSM_RIGHT_WARNING"
+            ]
+        },
+        {
+            "name": "LDW_DETAIL_STATUS",
+            "id": 517,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Lane Departure Warning.",
+            "signals": [
+                "LDW_STATUS",
+                "LDW_ENABLED",
+                "LDW_AVAILABILITY",
+                "LDW_LANE_STATUS",
+                "LDW_LEFT_DEPARTURE_WARNING",
+                "LDW_RIGHT_DEPARTURE_WARNING",
+                "LDW_LATERAL_OFFSET"
+            ]
+        },
+        {
+            "name": "LKA_DETAIL_STATUS",
+            "id": 518,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Lane Keeping Assist.",
+            "signals": [
+                "LKA_STATUS",
+                "LKA_ENABLED",
+                "LKA_AVAILABILITY",
+                "LKA_STEERING_TORQUE_REQUEST",
+                "LKA_LEFT_BOUNDARY_DISTANCE",
+                "LKA_RIGHT_BOUNDARY_DISTANCE",
+                "LKA_DRIVER_OVERRIDE"
+            ]
+        },
+        {
+            "name": "ACC_DETAIL_STATUS",
+            "id": 519,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Adaptive Cruise Control.",
+            "signals": [
+                "ACC_STATUS",
+                "ACC_ENABLED",
+                "ACC_AVAILABILITY",
+                "ACC_SET_SPEED",
+                "ACC_TARGET_DISTANCE",
+                "ACC_LEAD_VEHICLE_DISTANCE",
+                "ACC_CONTROL_MODE",
+                "ACC_ACCELERATION_REQUEST"
+            ]
+        },
+        {
+            "name": "PA_DETAIL_STATUS",
+            "id": 520,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Park Assist.",
+            "signals": [
+                "PA_STATUS",
+                "PA_ENABLED",
+                "PA_AVAILABILITY",
+                "PA_PARKING_MODE",
+                "PA_AVAILABLE_SPACE_LENGTH",
+                "PA_STEERING_ASSIST_ACTIVE",
+                "PA_OBSTACLE_DISTANCE"
+            ]
+        },
+        {
+            "name": "RCTA_DETAIL_STATUS",
+            "id": 521,
+            "transmission": "CYCLIC",
+            "period_ms": 200,
+            "description": "Detailed data for Rear Cross Traffic Alert.",
+            "signals": [
+                "RCTA_STATUS",
+                "RCTA_ENABLED",
+                "RCTA_AVAILABILITY",
+                "RCTA_LEFT_OBJECT_DETECTED",
+                "RCTA_RIGHT_OBJECT_DETECTED",
+                "RCTA_WARNING_LEVEL",
+                "RCTA_OBJECT_DISTANCE"
+            ]
+        }
+    ]
 }
